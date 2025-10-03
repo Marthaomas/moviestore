@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ movie.name }}{% endblock %}
+
+{% block content %}
+<div class="card mb-4 text-center">
+  <!-- Movie Image -->
+  {% if movie.image %}
+    <img src="{{ movie.image.url }}" class="img-top" alt="{{ movie.name }}">
+  {% else %}
+    <img src="{% static 'img/movies/default.jpg' %}" class="img-top" alt="No image available">
+  {% endif %}
+
+  <!-- Movie Details -->
+  <div class="card-body">
+    <h1 class="mb-3">{{ movie.name }}</h1>
+    <p><strong>Description:</strong> {{ movie.description }}</p>
+    <p class="fw-bold">Price: ${{ movie.price }}</p>
+
+    <form method="post" action="{% url 'cart.add' id=movie.id %}">
+      {% csrf_token %}
+      <div class="row justify-content-center">
+        <div class="col-auto">
+          <div class="input-group">
+            <span class="input-group-text">Quantity</span>
+            <input type="number" min="1" max="10" class="form-control" name="quantity" value="1">
+          </div>
+        </div>
+        <div class="col-auto">
+          <button class="btn bg-dark text-white" type="submit">Add to cart</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+
+  <!-- Reviews -->
+  <h3 class="mt-5">Reviews</h3>
+  <ul class="list-group mb-4">
+    {% for review in reviews %}
+      <div class="border p-2 mb-2">
+        <p><strong>{{ review.user.username }}</strong> ({{ review.created_at|date:"M d, Y" }})</p>
+        <p>{{ review.content }}</p>
+
+        {% if user == review.user %}
+          <a href="{% url 'reviews.edit' review.id %}" class="btn btn-sm btn-warning">Edit</a>
+          <a href="{% url 'reviews.delete' review.id %}" class="btn btn-sm btn-danger">Delete</a>
+        {% endif %}
+      </div>
+    {% empty %}
+      <p>No reviews yet.</p>
+    {% endfor %}
+  </ul>
+
+  <!-- Add review form -->
+  {% if user.is_authenticated %}
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn btn-primary">Submit Review</button>
+    </form>
+  {% else %}
+    <p><a href="{% url 'accounts.login' %}">Login</a> to write a review.</p>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row align-items-center">
+    
+    <!-- Text on the left -->
+    <div class="col-md-6">
+      <h1 class="fw-bold text-decoration-underline">About</h1>
+      <p class="mt-3">
+        At Movies Store, we offer a vast digital library that spans across genres,
+        ensuring there's something for every movie lover. Browse our extensive collection
+        of films, including the latest releases, timeless classics, and hidden gems.
+        With just a few clicks, you can rent or purchase your favourite titles and instantly 
+        stream them in high-definition quality.
+      </p>
+      <p>
+        Discover the Convenience of Our digital platform, 
+        where you have the flexibility to watch movies on your preferred device, whether it's a smart TV,
+        tablet, or smartphone. With our intuitive search and recommendation features, finding your next movie night
+        pick has never been easier.
+      </p>
+    </div>
+
+    <!-- Image on the right -->
+    <div class="col-md-6">
+      <img src="{% static 'img/movie.JPG' %}" 
+           class="img-fluid" 
+           alt="about">
+    </div>
+
+  </div>
+</div>
+{% endblock %}

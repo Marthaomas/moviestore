@@ -1,0 +1,50 @@
+.bg-index {
+    background: url("../img/movie.JPG") no-repeat center center;
+    background-size: cover;
+    min-height: 100vh;   /* fill the screen height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.ms-footer {
+    background-color: #202020;
+  }
+  .ms-footer p {
+    color: #7F7F7F;
+    font-size: 13px;
+  }
+  .ms-footer a:hover {
+    color: #6ab43e;
+    text-decoration: none;
+  }
+  .ms-footer-bottom span{ font-size: 13px;
+    line-height: 38px;
+  }
+  .ms-footer-bottom a {
+    color: #6ab43e;
+    text-decoration: none;
+  }
+  .ms-footer-bottom a:hover {
+    color: #fff;
+  }
+/* Default (desktop) */
+.movie-icon {
+    font-size: 50px; /* big on desktop */
+  }
+  
+  /* Tablet */
+  @media (max-width: 768px) {
+    .movie-icon {
+      font-size: 50px;
+    }
+  }
+  
+  /* Mobile */
+  @media (max-width: 576px) {
+    .movie-icon {
+      font-size: 50px;
+    }
+  }
+  
